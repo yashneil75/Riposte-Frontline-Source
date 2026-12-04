@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Riposte: Frontline</title>
+<link rel="icon" href="icons/favicon-64.4ca301b0.png">
+<style>
+:root{--bg:#0E110D;--card:#171c15;--fg:#e8ece4;--mut:#9aa594;--acc:#8fbf4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:0 16px 48px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:2rem;margin:40px 0 4px}p.sub{color:var(--mut);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #2a3226;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--acc)}
+.card h2{margin:0;font-size:1.25rem}.card small{color:var(--mut)}
+a.btn{display:block;text-align:center;background:var(--acc);color:#0E110D;font-weight:700;text-decoration:none;padding:10px;border-radius:8px}
+a.alt{color:var(--mut);font-size:.9rem}
+footer{margin-top:32px;color:var(--mut);font-size:.9rem}footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Riposte: Frontline</h1>
+<p class="sub">Download the desktop app. Free, no account needed.</p>
+<div class="grid">
+ <div class="card" id="windows"><h2>Windows</h2><small>Windows 10 or later, 64-bit</small>
+  <a class="btn" href="https://github.com/yashneil75/Riposte-Frontline-Source/releases/latest/download/Riposte-Frontline-win-x64.exe">Download .exe</a></div>
+ <div class="card" id="mac"><h2>macOS</h2><small>Intel and Apple Silicon</small>
+  <a class="btn" href="https://github.com/yashneil75/Riposte-Frontline-Source/releases/latest/download/Riposte-Frontline-mac-arm64.dmg">Apple Silicon .dmg</a>
+  <a class="alt" href="https://github.com/yashneil75/Riposte-Frontline-Source/releases/latest/download/Riposte-Frontline-mac-x64.dmg">Intel Mac .dmg</a></div>
+ <div class="card" id="linux"><h2>Linux</h2><small>x86-64</small>
+  <a class="btn" href="https://github.com/yashneil75/Riposte-Frontline-Source/releases/latest/download/Riposte-Frontline-linux-x86_64.AppImage">Download AppImage</a>
+  <a class="alt" href="https://github.com/yashneil75/Riposte-Frontline-Source/releases/latest/download/Riposte-Frontline-linux-amd64.deb">Debian/Ubuntu .deb</a></div>
+</div>
+<footer>The installers are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn on first launch (macOS: right-click the app, then Open). Linux AppImage: <code>chmod +x</code> then run it. Prefer no install? <a href="./">Play in your browser</a>.</footer>
+</main>
+<script>
+var ua=navigator.userAgent,id=/Win/.test(ua)?'windows':/Mac/.test(ua)?'mac':/Linux/.test(ua)&&!/Android/.test(ua)?'linux':'';
+if(id)document.getElementById(id).classList.add('rec');
+</script>
+</body>
+</html>

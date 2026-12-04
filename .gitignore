@@ -26,3 +26,7 @@ audio-out/
 .vercel/
 .dev.vars
 **/.dev.vars
+desktop/node_modules/
+desktop/game/
+desktop/release/
+!desktop/build/icon.png
