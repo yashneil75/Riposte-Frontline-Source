@@ -1,0 +1,30 @@
+{
+  "name": "riposte-frontline",
+  "productName": "Riposte Frontline",
+  "version": "5.6.0",
+  "description": "Riposte: Frontline, desktop app",
+  "main": "main.js",
+  "author": "Riposte <noreply@playriposte.com>",
+  "homepage": "https://www.playriposte.com",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "prepare-game": "node prepare.js",
+    "dist": "node prepare.js && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.riposte.frontline",
+    "productName": "Riposte Frontline",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.js", "game/**/*"],
+    "artifactName": "Riposte-Frontline-${os}-${arch}.${ext}",
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "mac": { "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }], "category": "public.app-category.games" },
+    "linux": { "target": ["AppImage", "deb"], "category": "Game", "maintainer": "Riposte" }
+  }
+}
